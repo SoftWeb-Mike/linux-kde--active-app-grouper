@@ -16,12 +16,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          jq --arg v "$VERSION" '.KPlugin.Version = $v' metadata.json > metadata.tmp
+          mv metadata.tmp metadata.json
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
       - name: Build .plasmoid package
         run: |
-          zip -r ActiveAppGrouper.plasmoid metadata.json contents/
+          zip -r ActiveAppGrouper-${{ env.VERSION }}.plasmoid metadata.json contents/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ActiveAppGrouper.plasmoid
+          files: ActiveAppGrouper-${{ env.VERSION }}.plasmoid
           generate_release_notes: true

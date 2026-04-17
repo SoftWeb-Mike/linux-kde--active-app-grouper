@@ -6,7 +6,9 @@
         "Description": "Shows windows of the active application as tabs",
         "Icon": "window-duplicate",
         "Id": "org.mcard.activeappgrouper",
-        "Name": "Active App Grouper"
+        "Name": "Active App Grouper",
+        "Version": "1.0.0",
+        "Website": "https://github.com/SoftWeb-Mike/linux-kde--active-app-grouper"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": ["org.kde.plasma.windowmanagement"]
