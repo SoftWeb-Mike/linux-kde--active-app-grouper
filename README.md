@@ -23,13 +23,24 @@ When you have 3 VS Code windows open and one is focused, only those 3 appear. Sw
 
 ## Installation
 
+### From release (recommended)
+
+1. Download `ActiveAppGrouper.plasmoid` from the [latest release](../../releases/latest)
+2. Install via terminal:
+   ```bash
+   kpackagetool6 -t Plasma/Applet -i ActiveAppGrouper.plasmoid
+   ```
+   Or install via GUI: right-click panel → **Add Widgets** → **Get New Widgets** → **Install from Local File**
+
+3. Right-click your panel, select **Add Widgets**, and search for **Active App Grouper**
+
 ### From source
 
 ```bash
+git clone https://github.com/SoftWeb-Mike/linux-kde--active-app-grouper.git
+cd linux-kde--active-app-grouper
 kpackagetool6 -t Plasma/Applet -i .
 ```
-
-Then right-click your panel, select **Add Widgets**, and search for **Active App Grouper**.
 
 ### Update
 
