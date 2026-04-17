@@ -15,6 +15,7 @@ KCM.SimpleKCM {
     property alias cfg_showWindowPreview: previewCheck.checked
     property alias cfg_maxTaskWidth: maxWidthSpinner.value
     property alias cfg_stickyDelay: stickySpinner.value
+    property alias cfg_tabAlignment: alignmentCombo.currentIndex
 
     // Build system font list on load
     readonly property var fontSizes: [0, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 24, 28, 32, 36, 48]
@@ -100,6 +101,12 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: "Odd row color:"
             placeholderText: "#AARRGGBB"
             enabled: altColorCheck.checked
+        }
+
+        QQC2.ComboBox {
+            id: alignmentCombo
+            Kirigami.FormData.label: "Tab alignment:"
+            model: ["Left", "Center", "Right"]
         }
 
         QQC2.SpinBox {

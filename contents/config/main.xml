@@ -29,5 +29,8 @@
     <entry name="stickyDelay" type="Int">
       <default>0</default>
     </entry>
+    <entry name="tabAlignment" type="Int">
+      <default>0</default>
+    </entry>
   </group>
 </kcfg>

@@ -227,12 +227,30 @@ PlasmoidItem {
 
         ListView {
             id: taskList
-            anchors.fill: parent
             orientation: root.horizontal ? ListView.Horizontal : ListView.Vertical
             model: filteredModel
             visible: filteredModel.count > 0
             clip: true
             spacing: 2
+
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+
+            // Content width for alignment calculation
+            readonly property real contentTotalWidth: filteredModel.count * Plasmoid.configuration.maxTaskWidth
+                                                     + Math.max(0, filteredModel.count - 1) * spacing
+
+            width: root.horizontal ? Math.min(parent.width, contentTotalWidth) : parent.width
+
+            // Alignment: 0 = left, 1 = center, 2 = right
+            x: {
+                if (!root.horizontal || width >= parent.width) return 0
+                switch (Plasmoid.configuration.tabAlignment) {
+                    case 1: return (parent.width - width) / 2
+                    case 2: return parent.width - width
+                    default: return 0
+                }
+            }
 
             delegate: Item {
                 id: taskDelegate
